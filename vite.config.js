@@ -8,7 +8,7 @@ export default defineConfig({
   server: {
     proxy: {
       "/api": {
-        target: "http://localhost:5000",                  // it means /api == http://localhost:5000/api
+       target: "https://todos-backend-facx.onrender.com",               // it means /api == https://todos-backend-facx.onrender.com/api
       },
     },
   },

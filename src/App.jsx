@@ -6,6 +6,9 @@ import { FaTrash } from "react-icons/fa6";
 import { IoClipboardOutline } from "react-icons/io5";
 import axios from "axios";
 
+// Point axios to the deployed backend
+axios.defaults.baseURL = "https://todos-backend-facx.onrender.com";
+
 function App() {
   const [newTodo, setNewTodo] = useState("");
   const [todos, setTodos] = useState([]); // this state is associated with ADD TODO function
@@ -17,7 +20,10 @@ function App() {
     e.preventDefault(); // when you submit the form with e.preventDefault(), the page will not reload.
     if (!newTodo.trim()) return; // skip empty input
     try {
-      const response = await axios.post("/api/todos", { text: newTodo }); // send todo to backend. Here, /api == http://localhost:5000/api , you will findout this if you go to vite.config.js
+      // const response = await axios.post("/api/todos", { text: newTodo }); 
+      // send todo to backend. axios.baseURL points to the deployed backend
+      const response = await axios.post("/api/todos", { text: newTodo });
+      
       setTodos([...todos, response.data]); // update todo list in state
       setNewTodo(""); // clear input after success
     } catch (error) {
